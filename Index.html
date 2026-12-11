@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0a04">
+<title>স্বরলিপি — Bangla TTS (runs on-device)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<main class="crt">
+
+  <header class="masthead">
+    <h1 class="wordmark">স্বরলিপি<span class="cursor" aria-hidden="true">█</span></h1>
+    <p class="tagline">BANGLA TTS // RUNS ENTIRELY ON THIS DEVICE // NO SERVER</p>
+  </header>
+
+  <!-- MODEL LOADER -->
+  <details class="panel" id="modelPanel" open>
+    <summary class="panel-title">◈ MODEL</summary>
+    <div class="panel-body">
+      <label class="field-label" for="modelIdInput">HF MODEL ID (ONNX, transformers.js-compatible)</label>
+      <input id="modelIdInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+             placeholder="Xenova/mms-tts-ben">
+
+      <label class="field-label" for="dtypeSelect">PRECISION</label>
+      <select id="dtypeSelect">
+        <option value="q8" selected>q8 — quantized, smaller download</option>
+        <option value="fp32">fp32 — full quality, larger download</option>
+      </select>
+
+      <div class="row">
+        <button id="loadBtn" class="btn btn-small" type="button">⬇ LOAD MODEL</button>
+        <span id="modelBadge" class="badge">NOT LOADED</span>
+      </div>
+
+      <div id="progressWrap" class="progress-wrap hidden">
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        <div id="progressLabel" class="meta"></div>
+      </div>
+
+      <pre id="modelReadout" class="readout" aria-live="polite">Model downloads once, then caches in this browser. Requires the page to be served over http(s) — GitHub Pages works; opening the file directly does not.</pre>
+    </div>
+  </details>
+
+  <!-- TEXT INPUT -->
+  <section class="panel">
+    <div class="panel-title">◈ INPUT TEXT</div>
+    <div class="panel-body">
+      <textarea id="textInput" rows="5" lang="bn"
+        placeholder="এখানে বাংলা লিখুন…"></textarea>
+      <div class="counter-row">
+        <span id="charCount">0</span><span id="charLimit"> / 400 (soft limit)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATE -->
+  <button id="generateBtn" class="btn btn-big" type="button" disabled>▶ LOAD MODEL FIRST</button>
+
+  <!-- VU METER + STATUS -->
+  <section class="panel vu-panel">
+    <canvas id="vuMeter" width="600" height="120" aria-hidden="true"></canvas>
+    <div id="statusLine" class="status-line" aria-live="polite">READY.</div>
+  </section>
+
+  <!-- ERROR -->
+  <div id="errorBox" class="error-box hidden" role="alert"></div>
+
+  <!-- OUTPUT -->
+  <section class="panel hidden" id="outputPanel">
+    <div class="panel-title">◈ OUTPUT</div>
+    <div class="panel-body">
+      <audio id="player" controls preload="auto"></audio>
+      <div class="row">
+        <button id="downloadBtn" class="btn btn-small" type="button">⬇ DOWNLOAD .WAV</button>
+        <span id="outputMeta" class="meta"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="panel hidden" id="historyPanel">
+    <div class="panel-title">◈ HISTORY <span class="meta">(session only, last 5)</span></div>
+    <div class="panel-body">
+      <ul id="historyList" class="history-list"></ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a href="https://huggingface.co/facebook/mms-tts-ben" rel="noopener">facebook/mms-tts-ben</a> ·
+    <a href="https://huggingface.co/docs/transformers.js" rel="noopener">transformers.js</a> ·
+    on-device inference via ONNX Runtime Web
+  </footer>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
